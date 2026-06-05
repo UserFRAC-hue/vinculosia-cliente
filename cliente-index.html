@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vínculos.IA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0f1010;color:#fff;min-height:100vh}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-card{background:#141616;border:1px solid #1e2020;border-radius:18px;padding:2rem;width:360px;max-width:100%}
+.login-logo{width:44px;height:44px;border-radius:12px;background:#0d1f0d;border:1.5px solid #25D366;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;box-shadow:0 0 14px rgba(37,211,102,0.15)}
+.login-logo i{font-size:22px;color:#25D366}
+.login-title{font-size:15px;font-weight:700;color:#f0f0f0;text-align:center;margin-bottom:4px}
+.login-sub{font-size:11px;color:#2a2e2e;text-align:center;margin-bottom:1.75rem;line-height:1.6}
+.field-label{font-size:10px;color:#3a3e3e;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.field-wrap{margin-bottom:14px}
+input[type=text],input[type=password]{width:100%;background:#0f1010;border:1px solid #1e2020;border-radius:10px;padding:11px 14px;color:#e0e8e0;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}
+input[type=text]:focus,input[type=password]:focus{border-color:#25D366}
+.btn-login{width:100%;padding:.9rem;border-radius:10px;border:1px solid #25D366;background:rgba(37,211,102,0.1);color:#25D366;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-login:hover{background:rgba(37,211,102,0.18)}
+.login-error{font-size:11px;color:#ff5050;text-align:center;margin-top:10px;display:none}
+
+/* PANEL */
+.panel{display:none;padding:1.5rem;max-width:480px;margin:0 auto}
+
+.top-row{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #1a1c1c}
+.logo-sm{width:32px;height:32px;border-radius:9px;background:#0d1f0d;border:1.5px solid #25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-sm i{font-size:15px;color:#25D366}
+.top-title{font-size:13px;font-weight:700;color:#f0f0f0}
+.top-sub{font-size:10px;color:#2a2e2e;margin-top:1px}
+.pill{margin-left:auto;font-size:10px;padding:4px 10px;border-radius:20px;font-weight:600;display:flex;align-items:center;gap:5px}
+.pill.on{background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);color:#25D366}
+.pill.off{background:#141616;border:1px solid #1e2020;color:#2a2e2e}
+.pdot{width:5px;height:5px;border-radius:50%}
+.pdot.on{background:#25D366;box-shadow:0 0 5px rgba(37,211,102,0.6)}
+.pdot.off{background:#2a2e2e}
+
+/* EMPRESA ROW */
+.empresa-row{display:flex;align-items:center;gap:12px;background:#141616;border:1px solid #1e2020;border-radius:14px;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.emp-av{width:42px;height:42px;border-radius:50%;background:#0d1a0d;border:1.5px solid rgba(37,211,102,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#25D366;flex-shrink:0}
+.emp-nombre{font-size:14px;font-weight:700;color:#f0f0f0}
+.emp-det{font-size:10px;color:#2a2e2e;margin-top:2px}
+.bot-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600}
+.bot-status.on{color:#25D366}
+.bot-status.off{color:#3a3e3e}
+.bdot{width:7px;height:7px;border-radius:50%}
+.bdot.on{background:#25D366;box-shadow:0 0 6px rgba(37,211,102,0.5)}
+.bdot.off{background:#2a2e2e}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.stat{background:#141616;border:1px solid #1e2020;border-radius:12px;padding:1rem}
+.stat-label{font-size:9px;color:#2a2e2e;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:6px}
+.stat-value{font-size:24px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.stat-value.green{color:#25D366}
+.stat-sub{font-size:10px;color:#1e2222;margin-top:3px}
+
+/* RENDIMIENTO */
+.section-label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:#222626;font-weight:700;margin-bottom:10px}
+.card{background:#141616;border:1px solid #1e2020;border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.prog-wrap{margin-bottom:8px}
+.prog-wrap:last-child{margin-bottom:0}
+.prog-label{display:flex;justify-content:space-between;font-size:10px;color:#2a2e2e;margin-bottom:5px;font-weight:500}
+.prog-label span:last-child{color:#3a3e3e;font-weight:700}
+.prog-bar{height:3px;background:#1a1c1c;border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:#25D366;border-radius:2px;transition:width .5s}
+.prog-fill.gray{background:#2a2e2e}
+
+/* CONVERSACIONES */
+.conv-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1a1c1c}
+.conv-item:last-child{border-bottom:none}
+.conv-av{width:30px;height:30px;border-radius:50%;background:#1a1c1c;border:1px solid #1e2020;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#3a3e3e;flex-shrink:0}
+.conv-nombre{font-size:12px;font-weight:600;color:#b0b8b0}
+.conv-msg{font-size:11px;color:#2a2e2e;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.conv-time{margin-left:auto;font-size:9px;color:#1e2222;flex-shrink:0}
+.ia-badge{display:inline-block;font-size:9px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.15);color:#25D366;padding:1px 6px;border-radius:8px;margin-top:3px;font-weight:600}
+.manual-badge{display:inline-block;font-size:9px;background:#141616;border:1px solid #1e2020;color:#3a3e3e;padding:1px 6px;border-radius:8px;margin-top:3px}
+
+.logout-btn{width:100%;padding:.8rem;border-radius:10px;border:1px solid #1e2020;background:transparent;color:#2a2e2e;font-family:'Inter',sans-serif;font-size:11px;cursor:pointer;margin-top:.5rem;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.logout-btn:hover{border-color:#3a3e3e;color:#6a7070}
+
+.spinner{width:18px;height:18px;border:2px solid #1e2020;border-top-color:#25D366;border-radius:50%;animation:spin .8s linear infinite;margin:1rem auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-card">
+    <div class="login-logo"><i class="ti ti-brand-whatsapp"></i></div>
+    <div class="login-title">Vínculos.IA</div>
+    <div class="login-sub">Ingresa la clave de acceso que te proporcionó tu administrador</div>
+    <div class="field-wrap">
+      <div class="field-label">Clave de acceso</div>
+      <input type="text" id="login-clave" placeholder="Ej: XK9-2F4-MQR" style="letter-spacing:2px;font-weight:600;text-transform:uppercase" onkeydown="if(event.key==='Enter')login()">
+    </div>
+    <button class="btn-login" onclick="login()">Ingresar</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+  <div class="top-row">
+    <div class="logo-sm"><i class="ti ti-brand-whatsapp"></i></div>
+    <div><div class="top-title">Vínculos.IA</div><div class="top-sub" id="top-sub">Tu asistente WhatsApp</div></div>
+    <span class="pill on" id="top-pill"><span class="pdot on"></span> Bot activo</span>
+  </div>
+
+  <div class="empresa-row">
+    <div class="emp-av" id="emp-av">??</div>
+    <div>
+      <div class="emp-nombre" id="emp-nombre">Cargando...</div>
+      <div class="emp-det" id="emp-det">—</div>
+    </div>
+    <div class="bot-status on" id="bot-status"><div class="bdot on" id="bdot"></div><span id="bot-txt">En línea</span></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">Mensajes hoy</div><div class="stat-value green" id="s-hoy">—</div><div class="stat-sub">recibidos</div></div>
+    <div class="stat"><div class="stat-label">Resp. por IA</div><div class="stat-value" id="s-ia">—</div><div class="stat-sub">automatizados</div></div>
+    <div class="stat"><div class="stat-label">Total</div><div class="stat-value" id="s-total">—</div><div class="stat-sub">histórico</div></div>
+  </div>
+
+  <div class="section-label">Rendimiento</div>
+  <div class="card">
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Respondidos por IA</span><span id="p-ia">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="bar-ia" style="width:0%"></div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Respondidos manualmente</span><span id="p-manual">100%</span></div>
+      <div class="prog-bar"><div class="prog-fill gray" id="bar-manual" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <div class="section-label">Últimas conversaciones</div>
+  <div class="card" id="conv-list"><div class="spinner"></div></div>
+
+  <button class="logout-btn" onclick="logout()"><i class="ti ti-logout"></i> Cerrar sesión</button>
+</div>
+
+<script>
+const SERVER='https://vinculosia-server.onrender.com';
+let cid=null;
+
+function err(msg){const e=document.getElementById('login-error');e.textContent=msg;e.style.display='block'}
+
+async function login(){
+  const clave=document.getElementById('login-clave').value.trim().toUpperCase();
+  if(!clave){err('Ingresa tu clave de acceso');return}
+  document.querySelector('.btn-login').textContent='Verificando...';
+  try{
+    const res=await fetch(SERVER+'/login-cliente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave})});
+    const data=await res.json();
+    if(data.ok){
+      cid=data.cliente.id;
+      localStorage.setItem('vcid',cid);
+      localStorage.setItem('vclave',clave);
+      mostrarPanel(data.cliente);
+    }else{err('Clave incorrecta. Verifica con tu administrador.');}
+  }catch(e){err('Error conectando. Intenta de nuevo.')}
+  document.querySelector('.btn-login').textContent='Ingresar';
+}
+
+function logout(){
+  localStorage.removeItem('vcid');
+  localStorage.removeItem('vclave');
+  cid=null;
+  document.getElementById('login-wrap').style.display='flex';
+  document.getElementById('panel').style.display='none';
+  document.getElementById('login-clave').value='';
+}
+
+async function mostrarPanel(clienteData){
+  document.getElementById('login-wrap').style.display='none';
+  document.getElementById('panel').style.display='block';
+  await cargar();
+}
+
+async function cargar(){
+  try{
+    const [rc,rs,rm]=await Promise.all([
+      fetch(SERVER+'/clientes'),
+      fetch(SERVER+'/stats/'+cid),
+      fetch(SERVER+'/mensajes/'+cid+'?limit=8')
+    ]);
+    const dc=await rc.json(), ds=await rs.json(), dm=await rm.json();
+
+    if(dc.ok){
+      const c=dc.clientes.find(x=>x.id===cid);
+      if(!c){logout();return}
+      const ini=(c.nombre||'??').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+      document.getElementById('emp-av').textContent=ini;
+      document.getElementById('emp-nombre').textContent=c.nombre;
+      document.getElementById('emp-det').textContent=(c.telefono||'Sin teléfono')+' · '+(c.negocio||'Sin negocio');
+      document.getElementById('top-sub').textContent=c.nombre;
+      const on=c.bot_activo&&!c.suspendido;
+      const pill=document.getElementById('top-pill');
+      const bdot=document.getElementById('bdot');
+      const bs=document.getElementById('bot-status');
+      if(c.suspendido){
+        pill.className='pill off'; pill.innerHTML='<span class="pdot off"></span> Suspendido';
+        bdot.className='bdot off'; bs.className='bot-status off';
+        document.getElementById('bot-txt').textContent='Suspendido';
+      } else if(on){
+        pill.className='pill on'; pill.innerHTML='<span class="pdot on"></span> Bot activo';
+        bdot.className='bdot on'; bs.className='bot-status on';
+        document.getElementById('bot-txt').textContent='En línea';
+      } else {
+        pill.className='pill off'; pill.innerHTML='<span class="pdot off"></span> Sin conexión';
+        bdot.className='bdot off'; bs.className='bot-status off';
+        document.getElementById('bot-txt').textContent='Sin conexión';
+      }
+    }
+
+    if(ds.ok){
+      const s=ds.stats;
+      document.getElementById('s-hoy').textContent=s.hoy;
+      document.getElementById('s-ia').textContent=s.porcentaje_ia+'%';
+      document.getElementById('s-total').textContent=s.total;
+      document.getElementById('p-ia').textContent=s.porcentaje_ia+'%';
+      document.getElementById('p-manual').textContent=(100-s.porcentaje_ia)+'%';
+      document.getElementById('bar-ia').style.width=s.porcentaje_ia+'%';
+      document.getElementById('bar-manual').style.width=(100-s.porcentaje_ia)+'%';
+    }
+
+    if(dm.ok){
+      const msgs=dm.mensajes.reverse();
+      if(!msgs.length){document.getElementById('conv-list').innerHTML='<p style="font-size:11px;color:#2a2e2e;text-align:center;padding:1rem">Sin conversaciones aún</p>';return}
+      document.getElementById('conv-list').innerHTML=msgs.map(m=>{
+        const num=m.remitente&&m.remitente!=='bot'?m.remitente.replace('@s.whatsapp.net',''):'Bot';
+        const ini=num.substring(0,2).toUpperCase();
+        const fecha=new Date(m.created_at).toLocaleString('es-CO',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+        return `<div class="conv-item">
+          <div class="conv-av">${ini}</div>
+          <div style="flex:1;min-width:0">
+            <div class="conv-nombre">${m.direccion==='entrada'?num:'Bot IA'}</div>
+            <div class="conv-msg">${m.mensaje}</div>
+            ${m.respondido_ia?'<span class="ia-badge">● IA</span>':'<span class="manual-badge">Manual</span>'}
+          </div>
+          <div class="conv-time">${fecha}</div>
+        </div>`;
+      }).join('');
+    }
+  }catch(e){console.error(e)}
+}
+
+const saved=localStorage.getItem('vcid');
+const savedClave=localStorage.getItem('vclave');
+if(saved&&savedClave){
+  cid=saved;
+  fetch(SERVER+'/login-cliente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clave:savedClave})})
+    .then(r=>r.json()).then(d=>{if(d.ok){document.getElementById('login-wrap').style.display='none';document.getElementById('panel').style.display='block';cargar();}else logout();}).catch(()=>{cid=saved;document.getElementById('login-wrap').style.display='none';document.getElementById('panel').style.display='block';cargar();});
+}
+setInterval(()=>{if(cid)cargar();},30000);
+</script>
+</body>
+</html>
